@@ -1,0 +1,446 @@
+/* ==========================================================================
+   QUICKBITE - MOBILE-FIRST RESPONSIVE STYLESHEET
+   CSS Grid, Flexbox, Fluid Units (rem, clamp, fr) & Container Queries
+   ========================================================================== */
+
+/* 1. DESIGN TOKENS & RESET */
+:root {
+  --primary: #e23744;
+  --primary-dark: #c02430;
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-light: #e2e8f0;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+  font-size: 1rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* 2. RESPONSIVE HEADER & NAVIGATION BAR (FLEXBOX - MOBILE FIRST) */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 0.85rem clamp(1rem, 4vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--primary);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.btn-primary,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background-color: #fff1f2;
+}
+
+/* 3. HERO & SEARCH SECTION */
+.hero {
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  padding: clamp(2.25rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem);
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  background-color: #ffffff;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 4.5vw, 2.85rem);
+  line-height: 1.18;
+  margin-bottom: 0.85rem;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  margin-bottom: 1.5rem;
+}
+
+.search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  background-color: #ffffff;
+}
+
+/* 4. SHARED SECTION LAYOUT & FOOD CATEGORIES (FLEXBOX) */
+.section-container {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  margin-bottom: 0.25rem;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.category-pill {
+  padding: 0.5rem 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+  transition: all 0.2s ease;
+}
+
+.category-pill:hover,
+.category-pill.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+/* 5. RESTAURANT LISTING GRID (CSS GRID + FLUID UNITS) */
+.restaurant-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.15rem, 2.5vw, 1.75rem);
+}
+
+/* Enable Container Queries on each card wrapper */
+.card-container {
+  container-type: inline-size;
+  container-name: restaurant-box;
+}
+
+.restaurant-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: #fda4af;
+}
+
+.card-banner {
+  height: 9.5rem;
+  padding: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.banner-biryani { background: linear-gradient(135deg, #fed7aa, #fb923c); }
+.banner-pizza   { background: linear-gradient(135deg, #fecaca, #f87171); }
+.banner-south   { background: linear-gradient(135deg, #fef08a, #facc15); }
+.banner-burger  { background: linear-gradient(135deg, #fde68a, #f59e0b); }
+.banner-healthy { background: linear-gradient(135deg, #bbf7d0, #4ade80); }
+.banner-dessert { background: linear-gradient(135deg, #fbcfe8, #f472b6); }
+
+.promo-tag,
+.delivery-time {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.35rem;
+}
+
+.promo-tag {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.delivery-time {
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--text-main);
+}
+
+.card-body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-top-row h3 {
+  font-size: 1.12rem;
+}
+
+.rating {
+  background-color: #15803d;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.35rem;
+  white-space: nowrap;
+}
+
+.cuisine {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.88rem;
+}
+
+.price-tier {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.card-link {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* 6. CONTAINER QUERY: Horizontal Card Layout when container >= 440px */
+@container restaurant-box (min-width: 440px) {
+  .restaurant-card {
+    flex-direction: row;
+  }
+  .card-banner {
+    width: 38%;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 7. MENU GRID SECTION */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.menu-item {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menu-info h3 {
+  font-size: 1.02rem;
+  margin-bottom: 0.25rem;
+}
+
+.menu-info p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.menu-price {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.btn-add {
+  padding: 0.45rem 0.95rem;
+  background-color: #fff1f2;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 0.45rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-add:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+/* 8. FOOTER */
+.site-footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 2rem 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+/* 9. TABLET MEDIA QUERY (min-width: 640px) */
+@media (min-width: 640px) {
+  .search-bar {
+    flex-direction: row;
+  }
+
+  .restaurant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 10. DESKTOP MEDIA QUERY (min-width: 1024px) */
+@media (min-width: 1024px) {
+  .navbar {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .restaurant-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

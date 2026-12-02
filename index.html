@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickBite | Online Food Ordering &amp; Restaurant Discovery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Responsive Header & Navigation Bar (CSS Flexbox) -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#home" class="brand-logo">Quick<span>Bite</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#restaurants">Restaurants</a></li>
+        <li><a href="#menu">Popular Menu</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#menu" class="btn-outline">Sign In</a>
+        <a href="#restaurants" class="btn-primary">Order Now (2)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+
+    <!-- Hero Discovery Banner -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="badge">FAST DELIVERY &bull; FRESH INGREDIENTS</span>
+        <h1>Craving Something Delicious? Delivered to Your Door.</h1>
+        <p>Discover top-rated local restaurants, browse curated food categories, and order freshly prepared meals in minutes.</p>
+        <form class="search-bar" action="#restaurants" method="get" role="search">
+          <label for="food-search" class="sr-only">Search restaurants or cuisines</label>
+          <input type="search" id="food-search" placeholder="Search for biryani, pizza, burgers, or restaurants...">
+          <button type="submit" class="btn-primary">Find Food</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Food Categories Strip (Flexbox Wrap) -->
+    <section id="categories" class="section-container" aria-labelledby="categories-heading">
+      <div class="section-header">
+        <h2 id="categories-heading">Explore Food Categories</h2>
+        <p>Tap a cuisine to jump straight to your favorite flavors</p>
+      </div>
+
+      <div class="category-list">
+        <a href="#restaurants" class="category-pill active">All Cuisines</a>
+        <a href="#restaurants" class="category-pill">South Indian</a>
+        <a href="#restaurants" class="category-pill">Biryani &amp; Kebabs</a>
+        <a href="#restaurants" class="category-pill">Wood-Fired Pizza</a>
+        <a href="#restaurants" class="category-pill">Gourmet Burgers</a>
+        <a href="#restaurants" class="category-pill">Healthy Bowls</a>
+        <a href="#restaurants" class="category-pill">Desserts &amp; Bakery</a>
+      </div>
+    </section>
+
+    <!-- 2. Restaurant Listing Section (CSS Grid + Container Queries) -->
+    <section id="restaurants" class="section-container" aria-labelledby="restaurants-heading">
+      <div class="section-header">
+        <h2 id="restaurants-heading">Top Restaurants Near You</h2>
+        <p>6 curated kitchens ready for express delivery</p>
+      </div>
+
+      <div class="restaurant-grid">
+
+        <!-- Card 1 -->
+        <div class="card-container">
+          <article class="restaurant-card">
+            <div class="card-banner banner-biryani">
+              <span class="promo-tag">20% OFF</span>
+              <span class="delivery-time">25-30 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <h3>Spice Route Kitchen</h3>
+                <span class="rating" aria-label="Rating 4.8 out of 5">4.8 &#9733;</span>
+              </div>
+              <p class="cuisine">Hyderabadi Biryani &bull; North Indian &bull; Kebabs</p>
+              <div class="card-footer">
+                <span class="price-tier">&#8377;350 for two</span>
+                <a href="#menu" class="card-link">View Menu &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card-container">
+          <article class="restaurant-card">
+            <div class="card-banner banner-pizza">
+              <span class="promo-tag">FREE DELIVERY</span>
+              <span class="delivery-time">30-35 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <h3>Bella Napoli Pizzeria</h3>
+                <span class="rating" aria-label="Rating 4.7 out of 5">4.7 &#9733;</span>
+              </div>
+              <p class="cuisine">Artisanal Wood-Fired Pizza &bull; Pasta &bull; Garlic Bread</p>
+              <div class="card-footer">
+                <span class="price-tier">&#8377;500 for two</span>
+                <a href="#menu" class="card-link">View Menu &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card-container">
+          <article class="restaurant-card">
+            <div class="card-banner banner-south">
+              <span class="promo-tag">BESTSELLER</span>
+              <span class="delivery-time">15-20 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <h3>Dakshin Tiffin House</h3>
+                <span class="rating" aria-label="Rating 4.9 out of 5">4.9 &#9733;</span>
+              </div>
+              <p class="cuisine">Ghee Roast Dosa &bull; Idli Vada &bull; Filter Coffee</p>
+              <div class="card-footer">
+                <span class="price-tier">&#8377;200 for two</span>
+                <a href="#menu" class="card-link">View Menu &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card-container">
+          <article class="restaurant-card">
+            <div class="card-banner banner-burger">
+              <span class="promo-tag">COMBO DEAL</span>
+              <span class="delivery-time">20-25 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <h3>Urban Grill &amp; Smash</h3>
+                <span class="rating" aria-label="Rating 4.6 out of 5">4.6 &#9733;</span>
+              </div>
+              <p class="cuisine">Smash Burgers &bull; Loaded Fries &bull; Thick Shakes</p>
+              <div class="card-footer">
+                <span class="price-tier">&#8377;400 for two</span>
+                <a href="#menu" class="card-link">View Menu &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card-container">
+          <article class="restaurant-card">
+            <div class="card-banner banner-healthy">
+              <span class="promo-tag">100% ORGANIC</span>
+              <span class="delivery-time">25-30 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <h3>GreenLeaf Bowl Co.</h3>
+                <span class="rating" aria-label="Rating 4.8 out of 5">4.8 &#9733;</span>
+              </div>
+              <p class="cuisine">Protein Grain Bowls &bull; Cold-Pressed Juices &bull; Salads</p>
+              <div class="card-footer">
+                <span class="price-tier">&#8377;450 for two</span>
+                <a href="#menu" class="card-link">View Menu &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card-container">
+          <article class="restaurant-card">
+            <div class="card-banner banner-dessert">
+              <span class="promo-tag">FRESH BAKED</span>
+              <span class="delivery-time">20-30 min</span>
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <h3>Velvet Crumb Patisserie</h3>
+                <span class="rating" aria-label="Rating 4.9 out of 5">4.9 &#9733;</span>
+              </div>
+              <p class="cuisine">Belgian Brownies &bull; Cheesecakes &bull; Artisanal Gelato</p>
+              <div class="card-footer">
+                <span class="price-tier">&#8377;300 for two</span>
+                <a href="#menu" class="card-link">View Menu &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Available Menu Preview (Responsive Grid) -->
+    <section id="menu" class="section-container menu-section" aria-labelledby="menu-heading">
+      <div class="section-header">
+        <h2 id="menu-heading">Featured Dishes Ready to Order</h2>
+        <p>Handpicked dishes from our partner kitchens</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-item">
+          <div class="menu-info">
+            <h3>Hyderabadi Dum Biryani</h3>
+            <p>Aromatic basmati rice slow-cooked with saffron, caramelized onions, and house spices.</p>
+            <span class="menu-price">&#8377;249</span>
+          </div>
+          <button type="button" class="btn-add">+ Add</button>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-info">
+            <h3>Margherita Bufala Pizza</h3>
+            <p>San Marzano tomato sauce, fresh mozzarella, sweet basil, and extra-virgin olive oil.</p>
+            <span class="menu-price">&#8377;329</span>
+          </div>
+          <button type="button" class="btn-add">+ Add</button>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-info">
+            <h3>Mysore Masala Dosa</h3>
+            <p>Crispy fermented crepe layered with spicy red chutney and seasoned potato masala.</p>
+            <span class="menu-price">&#8377;129</span>
+          </div>
+          <button type="button" class="btn-add">+ Add</button>
+        </article>
+
+        <article class="menu-item">
+          <div class="menu-info">
+            <h3>Teriyaki Tofu Power Bowl</h3>
+            <p>Quinoa, roasted edamame, avocado, pickled radish, and sesame ginger dressing.</p>
+            <span class="menu-price">&#8377;279</span>
+          </div>
+          <button type="button" class="btn-add">+ Add</button>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>QuickBite</strong> &mdash; Online Food Ordering &amp; Restaurant Discovery</p>
+      <p>&copy; 2026 QuickBite Technologies. Developed by K. Varun (2600031587).</p>
+    </div>
+  </footer>
+
+</body>
+</html>
